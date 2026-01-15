@@ -1,0 +1,156 @@
+body {
+    margin: 0;
+    padding-top: 10px;
+    font-family: Roboto, Arial;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background-color: black;
+}
+
+.logo {
+    margin-left: 10px;
+}
+
+.menu {
+    margin-right: 10px;
+}
+
+.menu a {
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.logo {
+    height: 60px;
+}
+
+.logo img {
+    height: 60px;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h2 {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 26px;
+    border: 2px solid #ffcc00;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+#start-flex {
+    display: flex;
+}
+
+.description {
+    width: 35%;
+    background-color: black;
+    color: white;
+    font-weight: 500;
+    font-size: 26px;
+}
+
+.description p {
+    margin: 0;
+    padding: 20px;
+}
+
+.photo {
+    flex: 1;
+}
+
+.photo img {
+    object-fit: cover;
+    width: 100%;
+}
+
+#products, #social-networks {
+    text-align: center;
+}
+
+#locations h3 {
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+}
+
+.product {
+    padding: 10px;
+}
+
+.product img {
+    width: 100%;
+}
+
+.networks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    place-items: center;
+    margin-left: 100px;
+    margin-right: 100px;
+}
+
+.network {
+    width: 33%;
+}
+
+.networks-grid img {
+    width: 100%;
+}
+
+.location-flex {
+    display: flex;
+}
+
+.location-info {
+    margin-right: 30px;
+    border: 2px solid #ffcc00;
+    font-size: 24px;
+}
+
+.location-info p {
+    padding: 10px;
+}
+
+.deliver {
+    display: flex;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.deliver img {
+    margin-left: 10px;
+    width: 100px;
+}
+
+footer {
+    margin-top: 10px;
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding: 10px;
+}
