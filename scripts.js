@@ -71,9 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // пауза при наведении
-    img.addEventListener('mouseenter', stopAutoScroll);
-    img.addEventListener('mouseleave', startAutoScroll);
+    const photoDiv = document.querySelector('.photo');
+    if (photoDiv) {
+        photoDiv.addEventListener('mouseenter', stopAutoScroll);
+        photoDiv.addEventListener('mouseleave', startAutoScroll);
+    }
+    
 
     // запуск
     startAutoScroll();
+    
 });
