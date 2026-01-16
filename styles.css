@@ -34,6 +34,7 @@ header {
     right: 0;
     height: 65px;
     background-color: black;
+    z-index: 1;
 }
 
 .logo {
