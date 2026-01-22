@@ -82,3 +82,67 @@ document.addEventListener('DOMContentLoaded', () => {
     startAutoScroll();
     
 });
+
+const productGrid = document.querySelector('.products-flex');
+const productPrev = document.querySelector('.products-btn.prev');
+const productNext = document.querySelector('.products-btn.next');
+const viewport = document.querySelector('.products-viewport');
+let position = 0; // смещение в пикселях
+updateButtons();
+
+function updateButtons() {
+    productPrev.disabled = position <= 0;
+    productNext.disabled = position >= productGrid.scrollWidth - viewport.offsetWidth;
+}
+
+if (productGrid && productPrev && productNext && viewport) {
+    
+    
+
+    function updateSlider() {
+        // Максимально допустимое смещение
+        const maxTranslate = productGrid.scrollWidth - viewport.offsetWidth;
+
+        if (position < 0) position = 0;
+        if (position > maxTranslate) position = maxTranslate;
+
+        productGrid.style.transform = `translateX(-${position}px)`;
+
+        updateButtons();
+    }
+
+    function getCardWidth() {
+        const card = productGrid.querySelector('.product');
+        return card ? card.offsetWidth : 0;
+    }
+
+    productNext.addEventListener('click', () => {
+        const cardWidth = getCardWidth();
+        position += cardWidth; // листаем на одну карточку
+        updateSlider();
+    });
+
+    productPrev.addEventListener('click', () => {
+        const cardWidth = getCardWidth();
+        position -= cardWidth;
+        updateSlider();
+    });
+
+    window.addEventListener('resize', () => {
+        // корректируем, чтобы не было пустого места
+        updateSlider();
+    });
+}
+
+document.querySelectorAll('header .menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault(); // отменяем стандартное поведение
+
+        const targetId = link.getAttribute('href').substring(1); // убираем #
+        const targetEl = document.getElementById(targetId);
+
+        if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});

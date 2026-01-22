@@ -154,6 +154,13 @@ header {
 
 .products-wrapper {
     display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.products-viewport {
+    width: 100%;
+    overflow: hidden;
 }
 
 .products-btn {
@@ -166,22 +173,55 @@ header {
     transition: transform 0.3s;
 }
 
+.products-btn:disabled {
+    opacity: 0;
+    cursor: default;
+}
+
+.products-btn.prev {
+    margin-right: 12px;
+}
+
+.products-btn.next {
+    margin-left: 12px;
+}
+
 .products-btn:hover {
     transform: scale(1.5); 
 }
 
-.products-grid { 
-    display: grid; 
-    grid-template-columns: 1fr 1fr 1fr; 
-} 
+.products-flex {
+    display: flex;
+    transition: transform 0.4s ease;
+}
 
-.product { 
-    padding: 10px; 
-    flex: 1; 
-} 
+
+.product {
+    flex: 0 0 25%; /* по умолчанию 4 товара */
+    padding: 10px;
+    box-sizing: border-box;
+}
 
 .product img { 
     width: 100%; 
+}
+
+@media (max-width: 1024px) {
+    .product {
+        flex: 0 0 33.333%; /* 3 товара */
+    }
+}
+
+@media (max-width: 768px) {
+    .product {
+        flex: 0 0 50%; /* 2 товара */
+    }
+}
+
+@media (max-width: 480px) {
+    .product {
+        flex: 0 0 100%; /* 1 товар */
+    }
 }
 
 .networks-grid {
@@ -284,6 +324,20 @@ footer {
         margin-top: 20px;
         max-width: 100%;
         overflow: hidden;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    .description p {
+        padding: 15px;
     }
 }
 
