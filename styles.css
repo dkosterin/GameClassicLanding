@@ -45,6 +45,7 @@ header {
 
 .logo {
     margin-left: 10px;
+    z-index: 4;
 }
 
 .menu {
@@ -341,3 +342,65 @@ footer {
     }
 }
 
+.menu-toggle {
+    display: none; 
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 4;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    margin: 5px 0;
+    background-color: #ffcc00;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        margin-right: 0;
+        background: black;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateY(-100vh);
+        transition: transform 0.3s ease;
+        z-index: 3;
+    }
+
+    .menu a {
+        font-size: 20px;
+        padding: 15px;
+        width: 100%;
+        text-align: center;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .menu.active {
+        transform: translateY(0);
+    }
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}

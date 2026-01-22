@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'images/photos/05.jpg',
         'images/photos/06.jpg',
         'images/photos/07.jpg',
+        //'images/Roma.jpg'
     ];
 
     const img = document.getElementById('photo-slider');
@@ -78,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
 
-    // запуск
     startAutoScroll();
     
 });
@@ -87,7 +87,7 @@ const productGrid = document.querySelector('.products-flex');
 const productPrev = document.querySelector('.products-btn.prev');
 const productNext = document.querySelector('.products-btn.next');
 const viewport = document.querySelector('.products-viewport');
-let position = 0; // смещение в пикселях
+let position = 0;
 updateButtons();
 
 function updateButtons() {
@@ -96,8 +96,6 @@ function updateButtons() {
 }
 
 if (productGrid && productPrev && productNext && viewport) {
-    
-    
 
     function updateSlider() {
         // Максимально допустимое смещение
@@ -134,15 +132,35 @@ if (productGrid && productPrev && productNext && viewport) {
     });
 }
 
-document.querySelectorAll('header .menu a').forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault(); // отменяем стандартное поведение
+// Меню для мобилок
+const menuToggle = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.menu');
+const menuLinks = document.querySelectorAll('.menu a');
 
-        const targetId = link.getAttribute('href').substring(1); // убираем #
-        const targetEl = document.getElementById(targetId);
+if (menuToggle && menu) {
+    menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        menu.classList.toggle('active');
 
-        if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth' });
-        }
+        document.body.style.overflow =
+            menu.classList.contains('active') ? 'hidden' : '';
     });
-});
+
+    // закрытие меню при клике на пункт
+    menuLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const targetId = link.getAttribute('href').substring(1);
+            const targetEl = document.getElementById(targetId);
+
+            menuToggle.classList.remove('active');
+            menu.classList.remove('active');
+            document.body.style.overflow = '';
+
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+}
